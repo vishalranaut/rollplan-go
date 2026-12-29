@@ -20,3 +20,10 @@ func TestNoPartialPlan(t *testing.T) {
 		t.Fatal("cycle missed")
 	}
 }
+
+func TestMissingHealthCheck(t *testing.T) {
+	r, err := Rollout([]Service{{Name: "api", Surge: 1}}, 1, nil)
+	if err == nil || len(r.Waves) != 0 || len(r.Rollback) != 0 {
+		t.Fatal(r, err)
+	}
+}

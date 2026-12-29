@@ -16,6 +16,9 @@ type Report struct {
 }
 
 func Rollout(input []Service, budget int, healthy func([]string) bool) (Report, error) {
+	if healthy == nil && len(input) != 0 {
+		return Report{}, fmt.Errorf("missing health check")
+	}
 	graph := map[string]Service{}
 	incoming := map[string]int{}
 	children := map[string][]string{}
